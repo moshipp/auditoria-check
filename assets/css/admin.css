@@ -1,0 +1,1297 @@
+/* ==========================================================================
+   Auditoría Check — interfaz moderna del panel
+   Todo va namespaced con .ac- para no chocar con los estilos de WP admin.
+   ========================================================================== */
+
+.ac-wrap {
+	--ac-bg: #f6f7f9;
+	--ac-card: #ffffff;
+	--ac-border: #e4e7ec;
+	--ac-text: #101828;
+	--ac-muted: #667085;
+	--ac-primary: #3858e9;
+	--ac-primary-dark: #2a46c4;
+	--ac-ok-bg: #ecfdf3;
+	--ac-ok-text: #027a48;
+	--ac-warn-bg: #fef3f2;
+	--ac-warn-text: #b42318;
+	--ac-radius: 12px;
+	--ac-shadow: 0 1px 3px rgba(16, 24, 40, 0.07), 0 1px 2px rgba(16, 24, 40, 0.04);
+
+	max-width: 1100px;
+	margin: 20px 20px 40px 0;
+	color: var(--ac-text);
+	font-size: 14px;
+}
+
+.ac-wrap *,
+.ac-wrap *::before,
+.ac-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------- */
+
+.ac-header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 20px;
+}
+
+.ac-header-icon {
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, var(--ac-primary), #7b5be6);
+	color: #fff;
+	box-shadow: var(--ac-shadow);
+}
+
+.ac-header-icon .dashicons {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+}
+
+.ac-header h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--ac-text);
+}
+
+.ac-header .ac-subtitle {
+	margin: 2px 0 0;
+	color: var(--ac-muted);
+	font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Pestañas tipo píldora
+   -------------------------------------------------------------------------- */
+
+.ac-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+	margin-bottom: 20px;
+	max-width: 100%;
+	background: #eceef2;
+	border-radius: 10px;
+}
+
+.ac-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ac-muted);
+	text-decoration: none;
+	transition: all 0.15s ease;
+}
+
+.ac-tab:hover {
+	color: var(--ac-text);
+}
+
+.ac-tab:focus {
+	box-shadow: none;
+	outline: 2px solid var(--ac-primary);
+	outline-offset: -2px;
+}
+
+.ac-tab.is-active {
+	background: var(--ac-card);
+	color: var(--ac-text);
+	box-shadow: var(--ac-shadow);
+}
+
+.ac-tab .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas y tiles de estadísticas
+   -------------------------------------------------------------------------- */
+
+.ac-card {
+	background: var(--ac-card);
+	border: 1px solid var(--ac-border);
+	border-radius: var(--ac-radius);
+	box-shadow: var(--ac-shadow);
+	padding: 20px;
+	margin-bottom: 16px;
+}
+
+.ac-card-title {
+	margin: 0 0 14px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ac-text);
+}
+
+.ac-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+/* Los 3 tiles del log no deben estirarse a 350px cada uno. */
+.ac-stats-log {
+	grid-template-columns: repeat(auto-fit, minmax(150px, 220px));
+	justify-content: start;
+}
+
+.ac-stat {
+	background: var(--ac-card);
+	border: 1px solid var(--ac-border);
+	border-radius: var(--ac-radius);
+	box-shadow: var(--ac-shadow);
+	padding: 14px 18px;
+}
+
+.ac-stat-value {
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--ac-text);
+}
+
+.ac-stat-value.is-warn {
+	color: var(--ac-warn-text);
+}
+
+.ac-stat-value.is-ok {
+	color: var(--ac-ok-text);
+}
+
+.ac-stat-label {
+	margin-top: 4px;
+	font-size: 12px;
+	color: var(--ac-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Botones
+   -------------------------------------------------------------------------- */
+
+.ac-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	cursor: pointer;
+	text-decoration: none;
+	transition: all 0.15s ease;
+}
+
+.ac-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.ac-btn-primary {
+	background: var(--ac-primary);
+	color: #fff;
+}
+
+.ac-btn-primary:hover,
+.ac-btn-primary:focus {
+	background: var(--ac-primary-dark);
+	color: #fff;
+}
+
+.ac-btn-outline {
+	background: var(--ac-card);
+	border-color: var(--ac-border);
+	color: var(--ac-text);
+}
+
+.ac-btn-outline:hover,
+.ac-btn-outline:focus {
+	border-color: var(--ac-primary);
+	color: var(--ac-primary);
+}
+
+.ac-btn-ghost {
+	background: transparent;
+	color: var(--ac-muted);
+}
+
+.ac-btn-ghost:hover {
+	color: var(--ac-text);
+}
+
+.ac-btn-peligro {
+	color: var(--ac-warn-text);
+}
+
+.ac-btn-peligro:hover,
+.ac-btn-peligro:focus {
+	border-color: var(--ac-warn-text);
+	color: var(--ac-warn-text);
+	background: var(--ac-warn-bg);
+}
+
+.ac-btn-peligro-solido {
+	background: var(--ac-warn-text);
+	color: #fff;
+}
+
+.ac-btn-peligro-solido:hover,
+.ac-btn-peligro-solido:focus {
+	background: #912018;
+	color: #fff;
+}
+
+/* Panel de limpieza del log */
+.ac-limpieza {
+	border-color: #fecdca;
+	background: #fffbfa;
+}
+
+.ac-limpieza .ac-hint {
+	color: var(--ac-muted);
+	font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Formularios y filtros
+   -------------------------------------------------------------------------- */
+
+.ac-filtros {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	justify-content: space-between;
+}
+
+.ac-filtros-campos {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+	gap: 10px;
+	flex: 1 1 480px;
+	min-width: 0;
+}
+
+.ac-filtros-campos > * {
+	min-width: 0;
+}
+
+.ac-filtros-campos select,
+.ac-filtros-campos input {
+	width: 100%;
+}
+
+.ac-filtros-acciones {
+	display: flex;
+	gap: 8px;
+	flex: 0 0 auto;
+}
+
+.ac-filtros-datos {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	margin: 12px 2px 0;
+}
+
+.ac-wrap select,
+.ac-wrap input[type="date"],
+.ac-wrap input[type="search"],
+.ac-wrap input[type="text"],
+.ac-wrap input[type="email"],
+.ac-wrap input[type="number"],
+.ac-wrap input[type="password"] {
+	border: 1px solid var(--ac-border);
+	border-radius: 8px;
+	padding: 7px 12px;
+	font-size: 13px;
+	background: var(--ac-card);
+	color: var(--ac-text);
+	min-height: 36px;
+	box-shadow: none;
+}
+
+.ac-wrap select:focus,
+.ac-wrap input:focus {
+	border-color: var(--ac-primary);
+	box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.12);
+	outline: none;
+}
+
+.ac-filtro-fecha {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--ac-muted);
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.ac-filtro-fecha input {
+	min-width: 0;
+}
+
+.ac-total {
+	color: var(--ac-muted);
+	font-size: 12px;
+	margin: 0;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--ac-border);
+	background: #fafbfc;
+}
+
+/* Anchos de campo (sustituyen a los min-width inline, que no encogían
+   y empujaban scroll horizontal en móvil). */
+.ac-input-ancho {
+	width: 100%;
+	max-width: 380px;
+}
+
+.ac-input-medio {
+	width: 100%;
+	max-width: 300px;
+}
+
+.ac-input-corto {
+	width: 90px;
+}
+
+/* Grupo "dominio + ruta" de la pantalla de acceso. */
+.ac-input-group {
+	display: flex;
+	flex-wrap: wrap;
+	max-width: 100%;
+}
+
+.ac-input-group code {
+	display: flex;
+	align-items: center;
+	max-width: 55%;
+	min-height: 36px;
+	padding: 0 10px;
+	background: #f2f4f7;
+	border: 1px solid var(--ac-border);
+	border-right: 0;
+	border-radius: 8px 0 0 8px;
+	font-size: 12px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ac-input-group input {
+	flex: 1 1 140px;
+	min-width: 0;
+	border-radius: 0 8px 8px 0;
+}
+
+/* Opción con casilla + descripción (endurecimiento). */
+.ac-opcion {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 10px;
+	padding: 14px 0;
+	border-top: 1px solid var(--ac-border);
+}
+
+.ac-opcion:first-of-type {
+	border-top: 0;
+	padding-top: 4px;
+}
+
+.ac-opcion > input {
+	margin-top: 3px;
+}
+
+.ac-opcion label {
+	display: block;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.ac-opcion .ac-ajuste-desc {
+	margin: 5px 0 0;
+}
+
+.ac-opcion code {
+	overflow-wrap: anywhere;
+}
+
+/* Aviso destacado dentro de una tarjeta (p. ej. "guarda esta dirección"). */
+.ac-callout {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 10px;
+	margin: 12px 0 0;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: #fffaeb;
+	border: 1px solid #fedf89;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: #93370d;
+}
+
+.ac-callout code {
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.05);
+	overflow-wrap: anywhere;
+}
+
+/* Subtítulo de agrupación dentro de una pestaña. */
+.ac-seccion {
+	margin: 28px 0 12px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--ac-muted);
+}
+
+.ac-seccion:first-child {
+	margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Tablas
+   -------------------------------------------------------------------------- */
+
+.ac-table-card {
+	padding: 0;
+	overflow: hidden;
+}
+
+/* Contenedor con scroll horizontal: sin esto, .ac-table-card recorta la
+   tabla con overflow:hidden y las últimas columnas quedan inalcanzables. */
+.ac-table-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
+	background:
+		linear-gradient(to right, var(--ac-card) 30%, rgba(255, 255, 255, 0)) left / 32px 100% no-repeat,
+		linear-gradient(to left, var(--ac-card) 30%, rgba(255, 255, 255, 0)) right / 32px 100% no-repeat,
+		radial-gradient(farthest-side at 0 50%, rgba(16, 24, 40, 0.10), transparent) left / 12px 100% no-repeat,
+		radial-gradient(farthest-side at 100% 50%, rgba(16, 24, 40, 0.10), transparent) right / 12px 100% no-repeat;
+	background-attachment: local, local, scroll, scroll;
+}
+
+.ac-table-scroll .ac-table {
+	min-width: 680px;
+}
+
+.ac-reporte .ac-table-scroll {
+	margin-bottom: 12px;
+}
+
+.ac-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.ac-table th {
+	text-align: left;
+	padding: 12px 16px;
+	background: #fafbfc;
+	border-bottom: 1px solid var(--ac-border);
+	color: var(--ac-muted);
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	white-space: nowrap;
+}
+
+.ac-table td {
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--ac-border);
+	vertical-align: top;
+}
+
+.ac-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.ac-table tbody tr:hover td {
+	background: #fafbff;
+}
+
+.ac-table .ac-empty {
+	text-align: center;
+	color: var(--ac-muted);
+	padding: 32px 16px;
+}
+
+.ac-user-login {
+	font-weight: 600;
+}
+
+.ac-user-rol {
+	display: block;
+	color: var(--ac-muted);
+	font-size: 11px;
+	margin-top: 2px;
+}
+
+.ac-fecha {
+	white-space: nowrap;
+	color: var(--ac-text);
+}
+
+.ac-fecha small {
+	display: block;
+	color: var(--ac-muted);
+}
+
+.ac-ip {
+	font-family: Menlo, Consolas, monospace;
+	font-size: 12px;
+	color: var(--ac-muted);
+	/* Una IPv6 completa mide 39 caracteres: sin esto desborda la columna. */
+	overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Etiquetas de categoría y badges
+   -------------------------------------------------------------------------- */
+
+.ac-cat {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 99px;
+	font-size: 11px;
+	font-weight: 600;
+	background: #f0f0f1;
+	color: #344054;
+	max-width: 160px;
+	overflow-wrap: break-word;
+}
+
+.ac-cat-sesiones      { background: #eff8ff; color: #175cd3; }
+.ac-cat-usuarios      { background: #ecfdf3; color: #027a48; }
+.ac-cat-plugins       { background: #fff6ed; color: #b93815; }
+.ac-cat-temas         { background: #f4f3ff; color: #5925dc; }
+.ac-cat-contenido     { background: #eef4ff; color: #3538cd; }
+.ac-cat-medios        { background: #f0fdf9; color: #107569; }
+.ac-cat-ajustes       { background: #fef3f2; color: #b42318; }
+.ac-cat-nucleo        { background: #f2f4f7; color: #344054; }
+.ac-cat-menus_widgets { background: #fffaeb; color: #b54708; }
+.ac-cat-woocommerce   { background: #f3effa; color: #674399; }
+
+.ac-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 99px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.ac-badge.ok {
+	background: transparent;
+	padding-left: 0;
+	color: var(--ac-ok-text);
+	font-weight: 500;
+}
+
+.ac-badge.ok::before {
+	content: "●";
+	margin-right: 5px;
+	font-size: 10px;
+}
+
+.ac-badge.aviso {
+	background: var(--ac-warn-bg);
+	color: var(--ac-warn-text);
+	box-shadow: inset 0 0 0 1px #fecdca;
+}
+
+/* --------------------------------------------------------------------------
+   Detalle antes → después ("Ver cambios")
+   -------------------------------------------------------------------------- */
+
+.ac-toggle-cambios {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--ac-primary);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.ac-toggle-cambios:hover {
+	color: var(--ac-primary-dark);
+}
+
+.ac-cambios-row td {
+	background: #fafbff !important;
+	padding: 10px 16px 14px;
+}
+
+.ac-cambios-tabla {
+	width: 100%;
+	max-width: 760px;
+	border-collapse: collapse;
+	font-size: 12.5px;
+	background: var(--ac-card);
+	border: 1px solid var(--ac-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.ac-cambios-tabla th {
+	text-align: left;
+	padding: 7px 12px;
+	background: #f2f4f7;
+	color: var(--ac-muted);
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.ac-cambios-tabla td {
+	padding: 7px 12px;
+	border-top: 1px solid var(--ac-border);
+	background: var(--ac-card) !important;
+	word-break: break-word;
+}
+
+.ac-cambios-tabla td:nth-child(2) {
+	color: var(--ac-warn-text);
+}
+
+.ac-cambios-tabla td:nth-child(3) {
+	color: var(--ac-ok-text);
+}
+
+/* --------------------------------------------------------------------------
+   Paginación
+   -------------------------------------------------------------------------- */
+
+.ac-paginacion {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 14px;
+}
+
+.ac-paginacion .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	height: 34px;
+	padding: 0 8px;
+	margin-left: 4px;
+	border: 1px solid var(--ac-border);
+	border-radius: 8px;
+	background: var(--ac-card);
+	color: var(--ac-text);
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.ac-paginacion .page-numbers.current {
+	background: var(--ac-primary);
+	border-color: var(--ac-primary);
+	color: #fff;
+}
+
+.ac-paginacion .page-numbers:hover:not(.current) {
+	border-color: var(--ac-primary);
+	color: var(--ac-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Avisos
+   -------------------------------------------------------------------------- */
+
+.ac-notice {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	margin-bottom: 16px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 500;
+	background: var(--ac-ok-bg);
+	color: var(--ac-ok-text);
+	border: 1px solid #a6f4c5;
+}
+
+.ac-notice .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.ac-notice-error {
+	background: var(--ac-warn-bg);
+	color: var(--ac-warn-text);
+	border-color: #fecdca;
+}
+
+/* Riesgo detectado en el sitio (distinto de un error de la acción). */
+.ac-notice-alerta {
+	background: #fffaeb;
+	color: #b54708;
+	border-color: #fedf89;
+}
+
+/* --------------------------------------------------------------------------
+   Reportes
+   -------------------------------------------------------------------------- */
+
+.ac-reportes-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 14px;
+}
+
+.ac-generar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin: 0;
+}
+
+.ac-generar-label {
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.ac-modo-info {
+	margin: 0;
+	color: var(--ac-muted);
+	font-size: 13px;
+}
+
+.ac-modo-info strong {
+	color: var(--ac-text);
+}
+
+.ac-report-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.ac-acciones-col {
+	display: flex;
+	gap: 6px;
+	justify-content: flex-end;
+	white-space: nowrap;
+}
+
+/* Contenido del reporte */
+
+.ac-reporte h2 {
+	margin: 0 0 4px;
+	font-size: 19px;
+	font-weight: 700;
+}
+
+.ac-reporte .ac-reporte-meta {
+	color: var(--ac-muted);
+	font-size: 13px;
+	margin: 0 0 20px;
+}
+
+.ac-reporte h3 {
+	margin: 34px 0 10px;
+	padding-top: 18px;
+	border-top: 1px solid var(--ac-border);
+	font-size: 15px;
+	font-weight: 600;
+	scroll-margin-top: 64px;
+}
+
+.ac-reporte h3:first-of-type {
+	margin-top: 8px;
+	padding-top: 0;
+	border-top: 0;
+}
+
+/* Índice del reporte */
+.ac-reporte-toc {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 24px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid var(--ac-border);
+}
+
+.ac-reporte-toc a {
+	padding: 4px 10px;
+	border: 1px solid var(--ac-border);
+	border-radius: 99px;
+	font-size: 12px;
+	color: var(--ac-muted);
+	text-decoration: none;
+}
+
+.ac-reporte-toc a:hover,
+.ac-reporte-toc a:focus {
+	border-color: var(--ac-primary);
+	color: var(--ac-primary);
+}
+
+/* Resumen de hallazgos, al principio del reporte */
+.ac-hallazgos {
+	padding: 16px 18px;
+	margin-bottom: 20px;
+	border: 1px solid #fecdca;
+	border-radius: var(--ac-radius);
+	background: #fffbfa;
+}
+
+.ac-hallazgos.is-limpio {
+	border-color: #a6f4c5;
+	background: var(--ac-ok-bg);
+}
+
+.ac-hallazgos strong {
+	font-size: 14px;
+}
+
+.ac-hallazgos ul {
+	margin: 8px 0 0;
+	padding-left: 18px;
+	list-style: disc;
+}
+
+.ac-hallazgos li {
+	font-size: 13px;
+	margin-bottom: 4px;
+}
+
+.ac-reporte .ac-resumen-linea {
+	color: var(--ac-muted);
+	font-size: 13px;
+	margin: 0 0 10px;
+}
+
+.ac-reporte .ac-resumen-linea strong {
+	color: var(--ac-text);
+}
+
+/* --------------------------------------------------------------------------
+   Ajustes
+   -------------------------------------------------------------------------- */
+
+.ac-ajustes-grid {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: 8px 24px;
+	align-items: start;
+}
+
+.ac-ajuste-label {
+	font-weight: 600;
+	font-size: 13px;
+	padding-top: 8px;
+}
+
+.ac-ajuste-campo {
+	padding-bottom: 18px;
+}
+
+.ac-ajuste-desc {
+	color: var(--ac-muted);
+	font-size: 12px;
+	margin: 6px 0 0;
+}
+
+.ac-evento-check {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 8px;
+	align-items: start;
+	padding: 6px 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.ac-evento-check > input[type="checkbox"],
+.ac-evento-check > input[type="radio"] {
+	margin-top: 3px;
+}
+
+.ac-evento-check code {
+	overflow-wrap: anywhere;
+}
+
+.ac-wrap input[type="checkbox"] {
+	border-radius: 4px;
+	border-color: var(--ac-border);
+}
+
+.ac-wrap input[type="checkbox"]:checked {
+	background: var(--ac-primary);
+	border-color: var(--ac-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Responsivo
+
+   Referencias: WordPress pliega el menú lateral a 960px y lo saca del flujo
+   a 782px. A 375px de viewport quedan unos 305px útiles dentro de una
+   tarjeta, que es el ancho que condiciona casi todas las reglas de abajo.
+   -------------------------------------------------------------------------- */
+
+@media screen and (max-width: 960px) {
+	.ac-filtros-campos {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.ac-wrap {
+		margin: 12px 12px 32px;
+		font-size: 14px;
+	}
+
+	.ac-card {
+		padding: 16px;
+		border-radius: 10px;
+		margin-bottom: 12px;
+	}
+
+	.ac-header h1 {
+		font-size: 19px;
+	}
+
+	.ac-ajustes-grid {
+		grid-template-columns: 1fr;
+		gap: 4px 0;
+	}
+
+	.ac-ajuste-label {
+		padding-top: 0;
+	}
+
+	/* 16px evita el zoom automático de iOS Safari al enfocar un campo:
+	   la regla de 13px del plugin gana por especificidad a la de WP core. */
+	.ac-wrap select,
+	.ac-wrap input[type="date"],
+	.ac-wrap input[type="search"],
+	.ac-wrap input[type="text"],
+	.ac-wrap input[type="email"],
+	.ac-wrap input[type="number"],
+	.ac-wrap input[type="password"] {
+		font-size: 16px;
+		min-height: 40px;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.ac-input-corto,
+	.ac-evento-check input[type="number"] {
+		width: 90px;
+		max-width: 90px;
+		flex: 0 0 auto;
+	}
+
+	.ac-btn {
+		min-height: 40px;
+		padding: 10px 16px;
+	}
+
+	.ac-toggle-cambios {
+		display: inline-block;
+		padding: 8px 0;
+		margin-left: 0;
+	}
+
+	/* --- Tabla apilada: patrón de las list tables del núcleo --- */
+	.ac-table-scroll {
+		overflow-x: visible;
+		background: none;
+	}
+
+	.ac-table-scroll .ac-table {
+		min-width: 0;
+	}
+
+	/* Solo las tablas del panel se apilan: las del reporte no llevan
+	   data-col y quedarían como valores sin etiqueta. Esas conservan la
+	   tabla y usan el scroll horizontal de .ac-table-scroll. */
+	.ac-table-card .ac-table thead {
+		display: none;
+	}
+
+	.ac-table-card .ac-table,
+	.ac-table-card .ac-table tbody {
+		display: block;
+		width: 100%;
+	}
+
+	.ac-table-card .ac-table tbody tr {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 12px 14px;
+		border-bottom: 1px solid var(--ac-border);
+	}
+
+	.ac-table-card .ac-table tbody tr:hover td {
+		background: transparent;
+	}
+
+	.ac-table-card .ac-table tbody td {
+		display: block;
+		border: 0;
+		padding: 0;
+	}
+
+	.ac-table-card .ac-table tbody td[data-col]::before {
+		content: attr(data-col) ": ";
+		color: var(--ac-muted);
+		font-size: 11px;
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+	}
+
+	/* La descripción es la columna primaria: primero y sin etiqueta. */
+	.ac-table-card .ac-table tbody td.ac-col-desc {
+		order: -2;
+		font-size: 14px;
+		line-height: 1.45;
+	}
+
+	.ac-table-card .ac-table tbody td.ac-col-cat {
+		order: -1;
+		margin-bottom: 4px;
+	}
+
+	.ac-table-card .ac-table tbody td.ac-col-desc::before,
+	.ac-table-card .ac-table tbody td.ac-col-cat::before {
+		content: none;
+	}
+
+	.ac-table-card .ac-table tbody td.ac-col-fecha,
+	.ac-table-card .ac-table tbody td.ac-col-user,
+	.ac-table-card .ac-table tbody td.ac-col-ip {
+		font-size: 12px;
+		color: var(--ac-muted);
+	}
+
+	.ac-table-card .ac-table tbody td.ac-col-acciones {
+		margin-top: 8px;
+	}
+
+	/* Imprescindible: las reglas de arriba anularían el [hidden] del
+	   navegador y todos los detalles saldrían desplegados. */
+	.ac-table-card .ac-table [hidden] {
+		display: none !important;
+	}
+
+	.ac-cambios-row td {
+		padding: 8px 0 0;
+	}
+
+	/* La tabla anidada del detalle conserva su estructura. */
+	.ac-cambios-tabla,
+	.ac-cambios-tabla tbody,
+	.ac-cambios-tabla tr,
+	.ac-cambios-tabla td {
+		display: revert;
+	}
+
+	.ac-cambios-tabla thead {
+		display: table-header-group;
+	}
+
+	.ac-cambios-tabla {
+		font-size: 12px;
+	}
+
+	.ac-cambios-tabla th,
+	.ac-cambios-tabla td {
+		padding: 6px 8px;
+	}
+
+	.ac-acciones-col {
+		justify-content: flex-start;
+	}
+
+	/* Reportes y filtros */
+	.ac-reportes-header,
+	.ac-generar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.ac-generar .ac-btn,
+	.ac-report-actions .ac-btn {
+		justify-content: center;
+	}
+
+	.ac-reporte {
+		font-size: 13px;
+	}
+
+	.ac-reporte h2 {
+		font-size: 17px;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.ac-filtros-campos {
+		grid-template-columns: 1fr;
+	}
+
+	.ac-filtros-acciones,
+	.ac-filtros-datos {
+		width: 100%;
+	}
+
+	.ac-filtros-acciones .ac-btn,
+	.ac-filtros-datos .ac-btn {
+		flex: 1;
+		justify-content: center;
+	}
+
+	/* Pestañas en rejilla: un scroller horizontal sin indicio no se descubre. */
+	.ac-tabs {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 2px;
+		width: 100%;
+	}
+
+	.ac-tab {
+		flex-direction: column;
+		gap: 2px;
+		padding: 8px 2px;
+		font-size: 11px;
+		text-align: center;
+		line-height: 1.2;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.ac-tab .dashicons {
+		font-size: 18px;
+		width: 18px;
+		height: 18px;
+	}
+
+	.ac-tab-largo {
+		display: none;
+	}
+
+	.ac-stats {
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+
+	.ac-stats-log {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.ac-stat {
+		padding: 10px 12px;
+	}
+
+	.ac-stat-value {
+		font-size: 20px;
+	}
+
+	.ac-stat-label {
+		font-size: 11px;
+	}
+
+	.ac-input-group code {
+		flex: 1 0 100%;
+		max-width: 100%;
+		border-right: 1px solid var(--ac-border);
+		border-bottom: 0;
+		border-radius: 8px 8px 0 0;
+	}
+
+	.ac-input-group input {
+		flex: 1 0 100%;
+		border-radius: 0 0 8px 8px;
+	}
+
+	.ac-report-actions,
+	.ac-acciones-col {
+		flex-wrap: wrap;
+	}
+
+	.ac-reporte-toc {
+		gap: 4px;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Impresión: solo el reporte
+   -------------------------------------------------------------------------- */
+
+@media print {
+	#adminmenumain,
+	#adminmenuback,
+	#adminmenuwrap,
+	#wpadminbar,
+	#wpfooter,
+	.ac-header,
+	.ac-tabs,
+	.ac-report-actions,
+	.ac-reportes-header,
+	.notice {
+		display: none !important;
+	}
+
+	#wpcontent,
+	#wpbody-content {
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	.ac-wrap {
+		margin: 0;
+		max-width: none;
+	}
+
+	.ac-card {
+		border: none;
+		box-shadow: none;
+		padding: 0;
+	}
+}
