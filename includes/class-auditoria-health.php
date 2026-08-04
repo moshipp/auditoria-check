@@ -377,7 +377,7 @@ class Auditoria_Health {
 				'estado'  => 'aviso',
 				'detalle' => 'No se pudieron ejecutar las comprobaciones remotas (API REST, enumeración de autores, readme.html, debug.log, listado de directorios, cabeceras): el servidor no puede hacerse peticiones a sí mismo desde este contexto. Genera el reporte desde el panel de administración.',
 			);
-			return array_merge( $checks, self::hardening_static_checks( $settings ), Auditoria_Woo_Security::hardening_checks(), Auditoria_Htaccess::hardening_checks() );
+			return array_merge( $checks, self::hardening_static_checks( $settings ), Auditoria_Woo_Security::hardening_checks(), Auditoria_Comments_Security::hardening_checks(), Auditoria_Htaccess::hardening_checks() );
 		}
 
 		// --- 0. Fiabilidad de la IP registrada ---
@@ -505,7 +505,7 @@ class Auditoria_Health {
 			);
 		}
 
-		return array_merge( $checks, self::hardening_static_checks( $settings ), Auditoria_Woo_Security::hardening_checks(), Auditoria_Htaccess::hardening_checks() );
+		return array_merge( $checks, self::hardening_static_checks( $settings ), Auditoria_Woo_Security::hardening_checks(), Auditoria_Comments_Security::hardening_checks(), Auditoria_Htaccess::hardening_checks() );
 	}
 
 	/**

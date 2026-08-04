@@ -4,7 +4,7 @@ Tags: auditoria, log, seguridad, reportes, actividad
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.17.2
+Stable tag: 1.18.0
 License: GPLv2 or later
 
 Registra todos los movimientos de la gestión administrativa de WordPress y genera reportes semanales o mensuales del estado general del sitio.
@@ -20,6 +20,7 @@ Auditoría Check mantiene un log completo de la actividad administrativa del sit
 * Plugins: instalación, activación, desactivación, actualización y eliminación
 * Temas: cambio de tema, instalación y actualización
 * Contenido: publicación, actualización, papelera, restauración y eliminación de entradas y páginas
+* Comentarios: moderación, edición, borrado y reseñas de producto
 * Medios: subida y eliminación de archivos
 * Ajustes: cambios en las opciones principales de WordPress
 * Núcleo: actualizaciones de WordPress y traducciones
@@ -53,6 +54,31 @@ Incluye filtros por categoría, usuario, rango de fechas y búsqueda de texto, a
 3. Entra al menú "Auditoría Check" del panel de administración.
 
 == Changelog ==
+
+= 1.18.0 — comentarios =
+Los comentarios eran el único apartado de la gestión del sitio que no dejaba rastro alguno: quién aprobó un comentario, quién editó el texto de uno ya publicado o quién vació la papelera no aparecía en ninguna parte.
+
+**Auditoría (categoría nueva "Comentarios")**
+
+* Comentarios nuevos, con su estado inicial y quién los envía.
+* Cambios de estado —aprobar, rechazar, marcar como spam, papelera, restaurar— **con el nombre de quien los hizo**. Es el evento que faltaba: aprobar un comentario es decidir qué aparece publicado en el sitio.
+* Ediciones campo a campo con el antes y el después del contenido, el autor, su correo y su web. Editar un comentario que ya estaba aprobado es la forma discreta de colar un enlace en una página que ya se había revisado.
+* Borrados definitivos, conservando el texto de lo que se eliminó.
+* Las reseñas de producto de WooCommerce se distinguen de los comentarios normales, porque son información comercial y conviene ver aparte quién toca las valoraciones.
+* El spam que WordPress detecta solo no se registra: serían miles de entradas al mes tapando lo que sí importa.
+
+**Endurecimiento (sección nueva "Comentarios" en Seguridad)**
+
+* Captcha de Cloudflare Turnstile en el formulario, con las mismas claves del acceso. Quien puede moderar queda exento, para no quedarte fuera al responder desde la propia entrada.
+* Límite de comentarios por IP en una ventana de diez minutos, más estricto que el de WordPress, que solo mira el envío anterior.
+* Cierre automático de comentarios en entradas más antiguas que los días que elijas: el spam automático se ceba con las entradas viejas, que ya nadie vigila.
+* Retirada del campo "Web" del formulario, que no le sirve al lector y es el motivo de la mayor parte del spam.
+* Desactivación de pingbacks y trackbacks, cerrando también `wp-trackback.php`, que sigue abierto aunque se bloquee XML-RPC, y retirando el anuncio de la URL de pingback de la cabecera del sitio.
+* Desactivación completa de los comentarios, cerrando los nuevos y ocultando los existentes.
+
+**Sobre WooCommerce:** en una tienda, las reseñas de producto *son* comentarios. Cerrarlos sin distinguir dejaría la tienda sin valoraciones, así que cada restricción indica si las alcanza, el cierre por antigüedad nunca se les aplica, y al desactivar los comentarios se conservan salvo que se pida lo contrario.
+
+**Chequeos nuevos en los reportes:** comentarios abiertos sin ninguna restricción, cola de moderación desatendida por encima de doscientos pendientes, y pingbacks abiertos.
 
 = 1.17.2 — octava pasada de auditoría =
 Revisión del plugin completo con pruebas de intrusión reales contra un WordPress de prueba: control de acceso por rol, inyección SQL, XSS, inyección de fórmulas en el CSV, rutas manipuladas, enumeración de cuentas, evasión del ocultamiento del login y falsificación de la IP registrada.

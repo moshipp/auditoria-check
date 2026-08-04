@@ -134,7 +134,7 @@ class Auditoria_Admin {
 		// Guardar ajustes. La alerta de prueba vive en la pestaña Seguridad:
 		// capturarla aquí la validaría contra el nonce equivocado.
 		if ( isset( $_POST['auditoria_guardar_ajustes'] ) && check_admin_referer( 'auditoria_guardar_ajustes' ) ) {
-			$eventos_validos = array( 'usuarios', 'sesiones', 'plugins', 'temas', 'contenido', 'medios', 'ajustes', 'nucleo', 'menus_widgets', 'woocommerce' );
+			$eventos_validos = array( 'usuarios', 'sesiones', 'plugins', 'temas', 'contenido', 'comentarios', 'medios', 'ajustes', 'nucleo', 'menus_widgets', 'woocommerce' );
 			$eventos_post = isset( $_POST['eventos_activos'] ) ? array_filter( (array) $_POST['eventos_activos'], 'is_scalar' ) : array();
 			$eventos      = array_intersect( array_map( 'sanitize_key', $eventos_post ), $eventos_validos );
 
@@ -315,7 +315,26 @@ class Auditoria_Admin {
 				$nuevos['woo_hide_version'] = isset( $_POST['woo_hide_version'] ) ? 1 : 0;
 				$nuevos['woo_card_testing'] = isset( $_POST['woo_card_testing'] ) ? 1 : 0;
 				$nuevos['woo_umbral_pagos'] = isset( $_POST['woo_umbral_pagos'] ) ? max( 2, (int) $_POST['woo_umbral_pagos'] ) : 4;
+				// Igual que arriba: la casilla de conservar reseñas solo se
+				// pinta con la tienda activa, y su ausencia no debe leerse
+				// como "cerrar también las reseñas".
+				$nuevos['comentarios_resenas'] = isset( $_POST['comentarios_resenas'] ) ? 1 : 0;
 			}
+
+			// --- Comentarios ---
+			$nuevos['comentarios_off']       = isset( $_POST['comentarios_off'] ) ? 1 : 0;
+			$nuevos['comentarios_captcha']   = isset( $_POST['comentarios_captcha'] ) ? 1 : 0;
+			$nuevos['comentarios_pings_off'] = isset( $_POST['comentarios_pings_off'] ) ? 1 : 0;
+			$nuevos['comentarios_sin_web']   = isset( $_POST['comentarios_sin_web'] ) ? 1 : 0;
+
+			// La cifra solo cuenta si su casilla está marcada: así se conserva
+			// el número escrito al desactivar la opción y volver a activarla.
+			$nuevos['comentarios_limite'] = isset( $_POST['comentarios_limite_on'] )
+				? min( 100, max( 1, (int) ( $_POST['comentarios_limite'] ?? 5 ) ) )
+				: 0;
+			$nuevos['comentarios_cerrar_dias'] = isset( $_POST['comentarios_cerrar_on'] )
+				? max( 1, (int) ( $_POST['comentarios_cerrar_dias'] ?? 60 ) )
+				: 0;
 
 			update_option( 'auditoria_check_settings', array_merge( $previos, $nuevos ) );
 
@@ -544,6 +563,7 @@ class Auditoria_Admin {
 			'plugins'       => 'Plugins',
 			'temas'         => 'Temas',
 			'contenido'     => 'Contenido',
+			'comentarios'   => 'Comentarios',
 			'medios'        => 'Medios',
 			'ajustes'       => 'Ajustes',
 			'nucleo'        => 'Núcleo',
@@ -1031,6 +1051,14 @@ class Auditoria_Admin {
 			'sink_file'          => 0,
 			'sink_webhook'       => 0,
 			'sink_webhook_url'   => '',
+			// Comentarios (1.18.0).
+			'comentarios_off'         => 0,
+			'comentarios_resenas'     => 1,
+			'comentarios_captcha'     => 0,
+			'comentarios_limite'      => 0,
+			'comentarios_cerrar_dias' => 0,
+			'comentarios_pings_off'   => 0,
+			'comentarios_sin_web'     => 0,
 		) );
 
 		// Intentos fallidos de los últimos 7 días, para dar contexto.
@@ -1218,6 +1246,92 @@ class Auditoria_Admin {
 			</div>
 
 			<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+			<p class="ac-seccion">Comentarios</p>
+
+			<div class="ac-card">
+				<h2 class="ac-card-title">💬 Entrada de comentarios</h2>
+				<p class="ac-ajuste-desc" style="margin-top:-6px;margin-bottom:14px">
+					WordPress ya limita la frecuencia y retiene el primer comentario de cada autor, pero no impide que los bots sigan enviando: la cola de moderación se llena, deja de revisarse, y ahí es donde pasa desapercibido lo que no debería.
+					<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+						<br><strong>En esta tienda, las reseñas de producto son comentarios</strong>, así que cada opción indica si les afecta.
+					<?php endif; ?>
+				</p>
+
+				<div class="ac-opcion">
+					<input type="checkbox" id="ac-cmt-captcha" name="comentarios_captcha" value="1" <?php checked( $settings['comentarios_captcha'], 1 ); ?>>
+					<div>
+						<label for="ac-cmt-captcha">Captcha en el formulario de comentarios</label>
+						<p class="ac-ajuste-desc">
+							Usa las mismas claves de Turnstile del acceso. Quien pueda moderar comentarios queda exento, para no bloquearte al responder desde la propia entrada.
+							<?php if ( ! Auditoria_Security::turnstile_disponible() ) : ?>
+								<br><em>Requiere configurar las claves de Turnstile más arriba.</em>
+							<?php endif; ?>
+						</p>
+					</div>
+				</div>
+
+				<div class="ac-opcion">
+					<input type="checkbox" id="ac-cmt-limite-on" name="comentarios_limite_on" value="1" <?php checked( (int) $settings['comentarios_limite'] > 0, true ); ?>>
+					<div>
+						<label for="ac-cmt-limite-on">Limitar comentarios por IP</label>
+						<p class="ac-ajuste-desc">
+							Máximo
+							<input type="number" name="comentarios_limite" min="1" max="100" value="<?php echo esc_attr( $settings['comentarios_limite'] ? $settings['comentarios_limite'] : 5 ); ?>" class="ac-input-corto">
+							comentarios desde la misma dirección cada diez minutos. Es más estricto que el límite propio de WordPress, que solo mira el envío anterior.
+						</p>
+					</div>
+				</div>
+
+				<div class="ac-opcion">
+					<input type="checkbox" id="ac-cmt-cerrar-on" name="comentarios_cerrar_on" value="1" <?php checked( (int) $settings['comentarios_cerrar_dias'] > 0, true ); ?>>
+					<div>
+						<label for="ac-cmt-cerrar-on">Cerrar comentarios en entradas antiguas</label>
+						<p class="ac-ajuste-desc">
+							Pasados
+							<input type="number" name="comentarios_cerrar_dias" min="1" value="<?php echo esc_attr( $settings['comentarios_cerrar_dias'] ? $settings['comentarios_cerrar_dias'] : 60 ); ?>" class="ac-input-corto">
+							días desde la publicación. El spam automático se ceba con las entradas viejas, que ya nadie vigila.
+							<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+								No afecta a las reseñas de producto.
+							<?php endif; ?>
+						</p>
+					</div>
+				</div>
+
+				<div class="ac-opcion">
+					<input type="checkbox" id="ac-cmt-sin-web" name="comentarios_sin_web" value="1" <?php checked( $settings['comentarios_sin_web'], 1 ); ?>>
+					<div>
+						<label for="ac-cmt-sin-web">Quitar el campo "Web" del formulario</label>
+						<p class="ac-ajuste-desc">Ese campo no le sirve al lector y es el motivo por el que existe la mayor parte del spam de comentarios: el enlace es el objetivo.</p>
+					</div>
+				</div>
+
+				<div class="ac-opcion">
+					<input type="checkbox" id="ac-cmt-pings" name="comentarios_pings_off" value="1" <?php checked( $settings['comentarios_pings_off'], 1 ); ?>>
+					<div>
+						<label for="ac-cmt-pings">Desactivar pingbacks y trackbacks</label>
+						<p class="ac-ajuste-desc">Cierra también <code>wp-trackback.php</code>, que sigue abierto aunque bloquees XML-RPC. El pingback permite además usar tu servidor para lanzar peticiones a terceros.</p>
+					</div>
+				</div>
+
+				<div class="ac-opcion">
+					<input type="checkbox" id="ac-cmt-off" name="comentarios_off" value="1" <?php checked( $settings['comentarios_off'], 1 ); ?>>
+					<div>
+						<label for="ac-cmt-off">Desactivar los comentarios por completo</label>
+						<p class="ac-ajuste-desc">Cierra la entrada de comentarios nuevos y oculta los existentes. Si no usas los comentarios, es la única medida que elimina el problema en vez de contenerlo.</p>
+					</div>
+				</div>
+
+				<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+					<div class="ac-opcion" style="margin-left:26px">
+						<input type="checkbox" id="ac-cmt-resenas" name="comentarios_resenas" value="1" <?php checked( $settings['comentarios_resenas'], 1 ); ?>>
+						<div>
+							<label for="ac-cmt-resenas">Conservar las reseñas de producto</label>
+							<p class="ac-ajuste-desc">Al desactivar los comentarios, las valoraciones de la tienda siguen funcionando. Desmárcalo solo si quieres cerrar también las reseñas.</p>
+						</div>
+					</div>
+				<?php endif; ?>
+			</div>
+
 			<p class="ac-seccion">Tienda</p>
 
 			<div class="ac-card">
@@ -1554,6 +1668,7 @@ class Auditoria_Admin {
 			'plugins'       => 'Plugins (instalar, activar, actualizar, eliminar)',
 			'temas'         => 'Temas (cambio, instalación, actualización)',
 			'contenido'     => 'Contenido (entradas y páginas)',
+			'comentarios'   => 'Comentarios (moderación, edición, borrado y reseñas)',
 			'medios'        => 'Medios (subida y eliminación de archivos)',
 			'ajustes'       => 'Ajustes de WordPress',
 			'nucleo'        => 'Núcleo (actualizaciones de WordPress)',

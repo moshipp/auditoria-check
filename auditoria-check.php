@@ -3,7 +3,7 @@
  * Plugin Name:       Auditoría Check
  * Plugin URI:        https://licenciadigital.com.co
  * Description:       Registra todos los movimientos de la gestión administrativa de WordPress (log de auditoría) y genera reportes semanales o mensuales, automáticos o manuales, con el estado general del sitio.
- * Version:           1.17.2
+ * Version:           1.18.0
  * Author:            Licencia Digital
  * Author URI:        https://licenciadigital.com.co
  * License:           GPL-2.0+
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AUDITORIA_CHECK_VERSION', '1.17.2' );
+define( 'AUDITORIA_CHECK_VERSION', '1.18.0' );
 define( 'AUDITORIA_CHECK_FILE', __FILE__ );
 define( 'AUDITORIA_CHECK_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AUDITORIA_CHECK_URL', plugin_dir_url( __FILE__ ) );
@@ -34,6 +34,8 @@ require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-security.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-htaccess.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-woo.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-woo-security.php';
+require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-comments.php';
+require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-comments-security.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-updater.php';
 
 // La seguridad de acceso se registra de inmediato (necesita enganchar
@@ -61,6 +63,7 @@ function auditoria_check_activate() {
 		'eventos_activos'    => array(
 			'usuarios', 'sesiones', 'plugins', 'temas', 'contenido',
 			'medios', 'ajustes', 'nucleo', 'menus_widgets', 'woocommerce',
+			'comentarios',
 		),
 	) );
 
@@ -99,6 +102,8 @@ function auditoria_check_init() {
 	// existe su token, así que fuera de un chequeo la URL no existe.
 	add_action( 'init', array( 'Auditoria_Health', 'atender_sonda_ip' ), 1 );
 
+	Auditoria_Comments::init();
+	Auditoria_Comments_Security::init();
 	Auditoria_Woo::init();
 	Auditoria_Woo_Security::init();
 	Auditoria_Cron::init();
