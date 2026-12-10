@@ -34,6 +34,7 @@ require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-security.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-htaccess.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-woo.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-woo-security.php';
+require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-checkout-guard.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-comments.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-comments-security.php';
 require_once AUDITORIA_CHECK_PATH . 'includes/class-auditoria-updater.php';
@@ -106,6 +107,7 @@ function auditoria_check_init() {
 	Auditoria_Comments_Security::init();
 	Auditoria_Woo::init();
 	Auditoria_Woo_Security::init();
+	Auditoria_Checkout_Guard::init();
 	Auditoria_Cron::init();
 
 	// Actualizaciones desde GitHub. Solo hace falta donde WordPress busca

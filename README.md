@@ -45,3 +45,7 @@ WordPress 5.8 o superior y PHP 7.4 o superior.
 ## Licencia
 
 GPL-2.0 o posterior.
+
+### Protección del checkout
+
+En **Auditoría Check → Protección de checkout**, guarda **Observación** para contar envíos de checkout por IP sin rechazar pedidos. El valor inicial es ocho intentos permitidos en dos minutos. El noveno genera una entrada por ventana. Confirma antes con la sonda de Seguridad que se obtiene la IP real en la ruta de producción; las IPs de Cloudflare/privadas no cuentan. Tras esa comprobación, el modo de bloqueo automático limita el checkout durante diez minutos. Un bloqueo manual dura de 1 a 1.440 minutos y se puede quitar en el panel. El modo automático apagado conserva los bloqueos manuales vigentes; desmarcar la IP verificada deja de aplicar ambos bloqueos. La tabla muestra los eventos y vencimientos; el historial se sujeta a la retención del log. Las notificaciones de pago y la navegación no pasan por el limitador.

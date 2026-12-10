@@ -264,7 +264,7 @@ class Auditoria_Logger {
 	/**
 	 * ¿La IP pertenece a un rango oficial de Cloudflare?
 	 */
-	private static function is_cloudflare_ip( $ip ) {
+	public static function is_cloudflare_ip( $ip ) {
 		foreach ( self::$cloudflare_ranges as $cidr ) {
 			if ( self::ip_in_cidr( $ip, $cidr ) ) {
 				return true;
