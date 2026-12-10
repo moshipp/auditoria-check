@@ -16,6 +16,8 @@ $dir_sink = get_option( 'auditoria_check_sink_dir' );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}auditoria_check_log" );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}auditoria_check_reportes" );
 
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}auditoria_checkout_guard" );
+delete_option( 'auditoria_check_checkout_guard' );
 delete_option( 'auditoria_check_settings' );
 delete_option( 'auditoria_check_secrets' );
 delete_option( 'auditoria_check_db_version' );
