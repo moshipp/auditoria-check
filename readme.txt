@@ -4,7 +4,7 @@ Tags: auditoria, log, seguridad, reportes, actividad
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.18.0
+Stable tag: 1.19.0
 License: GPLv2 or later
 
 Registra todos los movimientos de la gestión administrativa de WordPress y genera reportes semanales o mensuales del estado general del sitio.
@@ -54,6 +54,9 @@ Incluye filtros por categoría, usuario, rango de fechas y búsqueda de texto, a
 3. Entra al menú "Auditoría Check" del panel de administración.
 
 == Changelog ==
+
+= 1.19.0 — protección del checkout =
+* Bloqueo manual temporal, observación y bloqueo automático de envíos del checkout, con historial. La protección está apagada de inicio.
 
 = 1.18.0 — comentarios =
 Los comentarios eran el único apartado de la gestión del sitio que no dejaba rastro alguno: quién aprobó un comentario, quién editó el texto de uno ya publicado o quién vació la papelera no aparecía en ninguna parte.
